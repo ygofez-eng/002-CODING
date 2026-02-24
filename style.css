@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    background-color: #222;
+    font-family: 'Press Start 2P', cursive;
+    color: white;
+    image-rendering: pixelated; /* Esto hace que tus assets no se vean borrosos */
+}
+
+#ui-container {
+    background: linear-gradient(to bottom, #000080 0%, #000033 100%);
+    border: 4px double #ffffff;
+    border-radius: 8px;
+    padding: 15px 25px;
+    margin-top: 20px;
+    
+    display: flex; /* Activamos el modo flexible */
+    justify-content: space-between; /* Empuja los grupos a los extremos */
+    align-items: center; /* Alinea todo verticalmente al centro */
+    
+    box-shadow: 0 0 0 4px #000, 0 0 0 6px #fff;
+    min-height: 100px;
+}
+
+/* Estilo para cada sección (Jugador, Log, Enemigo) */
+.ui-section {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Espacio entre el texto de salud y los botones */
+}
+
+/* El log lo queremos un poco más pequeño para que no empuje demasiado */
+#log-ui {
+    flex: 1; /* Permite que el log ocupe el espacio central */
+    justify-content: center;
+    max-width: 30%;
+}
+
+.stats {
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+#battle-log {
+    font-size: 10px;
+    max-width: 40%;
+    text-align: left;
+    color: #ffff00; /* Texto amarillo para eventos importantes */
+}
+
+#battle-scene {
+    width: 100%;
+    height: 400px;
+    background-image: url('..\\001 ASSETS\\scenario.png'); /* TU IMAGEN DE ESCENARIO */
+    background-size: contain;
+    position: relative;
+    border: 4px solid #333;
+}
+
+.character {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    bottom: 50px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#player {
+    left: 100px;
+    background-image: url('..\\001 ASSETS\\protagonist_5.png'); /* TU SPRITE JUGADOR */
+}
+
+#enemy {
+    right: 100px;
+    background-image: url('..\\001 ASSETS\\cuervo_3.png'); /* TU SPRITE ENEMIGO */
+    transform: scaleX(1); /* Voltear al enemigo para que mire al jugador */
+}
+
+.stats { display: flex; justify-content: space-around; font-weight: bold; }
+
+#controls {
+    display: flex;
+    gap: 15px;
+}
+
+.player-attacking {
+    background-image: url('..\\001 ASSETS\\eric_ataque.png') !important; /* Forzamos el cambio */
+    transform: translateX(30px); /* Eric se lanza hacia adelante */
+    transition: transform 0.1s ease-in; /* Movimiento rápido */
+}
+
+/* Opcional: Una animación de "sacudida" para el enemigo cuando recibe daño */
+.enemy-hit {
+    animation: shake 0.2s;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg) scaleX(-1); }
+    20% { transform: translate(-3px, 0px) rotate(1deg) scaleX(-1); }
+    40% { transform: translate(3px, 2px) rotate(-1deg) scaleX(-1); }
+    60% { transform: translate(-3px, 1px) rotate(0deg) scaleX(-1); }
+    80% { transform: translate(3px, 1px) rotate(-1deg) scaleX(-1); }
+    100% { transform: translate(1px, -2px) rotate(-1deg) scaleX(-1); }
+}
+
+.btn-accion {
+    width: 150px;  /* Ajusta según el tamaño de tu imagen */
+    height: 150px; 
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: transform 0.1s;
+}
+
+.btn-accion:hover {
+    transform: scale(1.1); /* Efecto de selección */
+    filter: brightness(1.2);
+}
+
+.btn-accion:active {
+    transform: scale(0.9);
+}
+
+/* Aquí vinculas TUS imágenes */
+#btn-ataque {
+    background-image: url('..\\001 ASSETS\\attack_button.png');
+}
+
+#btn-curar {
+    background-image: url('assets/tu-imagen-curar.png');
+}
